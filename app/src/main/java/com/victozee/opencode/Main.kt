@@ -1,19 +1,27 @@
 package com.victozee.opencode
 
 import androidx.annotation.Keep
+import com.rk.commands.CommandProvider
 import com.rk.extension.ExtensionAPI
 import com.rk.extension.ExtensionContext
+import com.rk.extension.api.DisposableManager
+import com.victozee.opencode.commands.OpenCodeCommand
+import com.victozee.opencode.commands.UpdateCommand
 
 @Keep
 @Suppress("unused")
 class Main(context: ExtensionContext) : ExtensionAPI(context) {
+    private val extensionContext = context
+    private val disposables = DisposableManager()
+
     override fun onLoad() {
-        // Called only once when extension is loaded
-        // NOTE: Might get called even before the main activity or any UI context is available
+        extensionContext.logInfo("Loading OpenCode extension")
+        CommandProvider.registerCommand(OpenCodeCommand(extensionContext), disposables)
+        CommandProvider.registerCommand(UpdateCommand(extensionContext), disposables)
     }
 
     override fun onDispose() {
-        // Any running tasks by your extension should be stopped after this function call
-        // NOTE: Make sure to also unregister all commands, language servers, etc.
+        disposables.onDispose()
+        extensionContext.logInfo("Disposing OpenCode extension")
     }
 }
