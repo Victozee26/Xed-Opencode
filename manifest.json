@@ -4,7 +4,7 @@
   "id": "com.victozee.opencode",
   "mainClass": "com.victozee.opencode.Main",
   "name": "OpenCode AI",
-  "version": "0.1.2",
+  "version": "0.1.0",
   "description": "Launches OpenCode's TUI inside Xed-Editor's built-in terminal",
   "author": {
     "displayName": "Victor",
