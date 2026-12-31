@@ -4,7 +4,7 @@ An extension for Xed-Editor that launches the OpenCode TUI (terminal UI) inside 
 
 ## Requirements
 
-- Xed-Editor versionCode 115 or newer (3.5.2) with the built-in Terminal feature
+- Xed-Editor versionCode 107 or newer (3.4.5) with the built-in Terminal feature
 - Internet access on first install
 - The first terminal launch downloads the Ubuntu rootfs automatically; no manual setup is required
 

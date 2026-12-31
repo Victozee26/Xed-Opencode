@@ -14,7 +14,7 @@ object WorkingDirectoryResolver {
      */
     fun resolve(): String {
         return try {
-            val tab = MainActivity.instance?.viewModel?.currentVisibleTab
+            val tab = MainActivity.instance?.viewModel?.currentTab
             val projectRoot = (tab?.scopeRoot as? FileWrapper)?.getAbsolutePath()
             val fileParent =
                 (tab?.file as? FileWrapper)?.getAbsolutePath()?.let { path ->
