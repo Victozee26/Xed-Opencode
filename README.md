@@ -1,58 +1,65 @@
-# Xed-Editor Extension Template
+# OpenCode AI for Xed-Editor
 
-This repository is a starting point for building extensions for **Xed-Editor (Karbon)**.
-It includes a ready-to-use template, build scripts, and a simple folder structure so you can focus on writing your extension instead of setting up the environment.
+An extension for Xed-Editor that launches the OpenCode TUI (terminal UI) inside Xed-Editor's built-in Terminal, running in its Ubuntu sandbox. It does not embed the OpenCode web UI.
 
-> [!TIP]
-> See the [documentation](https://xed-editor.github.io/Xed-Docs/docs/extensions) page for more details about creating and managing extensions for Xed-Editor.
+## Requirements
 
----
+- Xed-Editor versionCode 115 or newer (3.5.2) with the built-in Terminal feature
+- Internet access on first install
+- The first terminal launch downloads the Ubuntu rootfs automatically; no manual setup is required
 
-## Getting Started
+## Installation
 
-### 1. Clone the Template
+1. Obtain `output/com.victozee.opencode.xed` from a build or release.
+2. In Xed-Editor, open **Settings → Store → Install from storage** and select the `.xed` file.
 
-```bash
-git clone https://github.com/Xed-Editor/Extension-Template
-cd Extension-Template
-```
+## Usage
 
----
+Run either command from the command palette:
 
-### 2. Configure Your Extension
+- **OpenCode** — launches the OpenCode TUI in the current project directory, or reattaches to the running session if it is already alive.
+- **OpenCode: Update** — stops the current session, updates the OpenCode CLI, and relaunches the TUI.
 
-Before building, update the following in `manifest.json`:
+The working directory is the active project root, falling back to the active file's parent directory, then `/home`.
 
-* `name` – your extension's name
-* `id` – unique identifier of your extension
-* `version` – version of your extension
-* `author` – Developer of the extension
+## How it works
 
->[!WARNING]
-If you rename the main class or move it to another package/folder, **you must update the `mainClass` field in `manifest.json`**, or the extension will not load.
+A bundled bootstrap script (`app/src/main/assets/opencode.sh`) is copied to the extension's files directory and executed in Xed's Ubuntu sandbox inside the built-in Terminal. The script:
 
----
+1. Installs `nodejs` and `npm` via `apt-get` if they are missing.
+2. Installs `@opencode/cli` globally via `npm`, with verification and a postinstall repair fallback (and a clean reinstall pass for updates).
+3. Runs `exec opencode` in the project working directory.
 
-### 3. Build the Extension
+Re-running **OpenCode** reattaches to the live terminal session. Dead sessions are cleaned up and restarted.
 
-To build the extension in **debug mode**, run:
+## Building
 
-```bash
+```sh
 ./compileDebug
 ```
 
-(You can create your own release script later if needed.)
+This produces the extension package at `output/com.victozee.opencode.xed`.
 
----
+Run unit tests with:
 
-### 4. Find the Output
-
-After a successful build, your extension package will be created here:
-
-```
-output/YourExtensionName.zip
+```sh
+./gradlew testDebugUnitTest
 ```
 
-This ZIP file is what you load into **Xed-Editor** as a extension.
+## Project layout
 
-This includes guides, API references, examples, and best practices for developing your extensions.
+- `app/src/main/java/com/victozee/opencode/Main.kt` — extension entry point; registers commands on load and disposes them on unload
+- `app/src/main/java/com/victozee/opencode/config/AppConfig.kt` — extension ids, command labels, session id, script name, and fallback working directory
+- `app/src/main/java/com/victozee/opencode/commands/` — `OpenCode` and `OpenCode: Update` command implementations
+- `app/src/main/java/com/victozee/opencode/terminal/` — script deployment, working directory resolution, and terminal session launch/reattach helpers
+- `app/src/main/assets/opencode.sh` — Ubuntu sandbox bootstrap and update script
+
+## Limitations
+
+- Uses Xed-Editor's built-in Terminal screen, including its top bar and extra keys bar.
+- No WebView or settings UI.
+- Server/web UI mode is not included.
+
+## License
+
+MIT. OpenCode is a separate project, also licensed under MIT.
