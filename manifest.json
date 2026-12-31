@@ -1,14 +1,26 @@
 {
   "$schema": "https://raw.githubusercontent.com/Xed-Editor/Xed-Schemas/main/extension.json",
-  "id": "com.extension.template",
-  "mainClass": "com.extension.template.Main",
-  "name": "Extension template",
   "type": "extension",
-  "version": "1.0.0",
-  "description": "A demo extension template project",
+  "id": "com.victozee.opencode",
+  "mainClass": "com.victozee.opencode.Main",
+  "name": "OpenCode AI",
+  "version": "0.1.0",
+  "description": "Launches OpenCode's TUI inside Xed-Editor's built-in terminal",
   "author": {
-    "displayName": "Unknown"
+    "displayName": "Victor",
+    "github": "Victozee26"
   },
-  "minAppVersion": 95,
-  "repository": "https://github.com/Xed-Editor/Extension-Template"
+  "minAppVersion": 115,
+  "repository": "https://github.com/Victozee26/Xed-Opencode",
+  "license": "MIT",
+  "tags": [
+    "ai",
+    "coding",
+    "agent",
+    "opencode",
+    "llm",
+    "assistant",
+    "terminal"
+  ],
+  "hasSettings": false
 }

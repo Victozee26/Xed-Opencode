@@ -8,15 +8,15 @@ plugins {
 }
 
 android {
-    namespace = "com.extension.template"
+    namespace = "com.victozee.opencode"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.extension.template"
+        applicationId = "com.victozee.opencode"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "0.1.0"
     }
 
     buildTypes {
@@ -82,6 +82,8 @@ dependencies {
     compileOnly(libs.pine.core)
     compileOnly(libs.androidx.lifecycle.process)
     compileOnly(libs.androidsvg.aar)
+
+    testImplementation(libs.junit)
 }
 
 //  ---------------- Below is the code for building the extension --------------------
