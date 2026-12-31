@@ -84,6 +84,7 @@ dependencies {
     compileOnly(libs.androidsvg.aar)
 
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.compose.runtime)
 }
 
 //  ---------------- Below is the code for building the extension --------------------
