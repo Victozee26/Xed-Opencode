@@ -1,5 +1,8 @@
 # Changelogs
 
+## 0.1.2
+- The OpenCode toolbar button now uses the OpenCode logo mark.
+
 ## 0.1.1
 - The OpenCode command now appears as a top-bar button in both the editor toolbar and the global toolbar.
 
