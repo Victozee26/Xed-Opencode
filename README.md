@@ -15,7 +15,7 @@ An extension for Xed-Editor that launches the OpenCode TUI (terminal UI) inside 
 
 ## Usage
 
-Run either command from the command palette:
+Tap the **OpenCode** button in the top toolbar (shown in both the editor toolbar while editing and the global toolbar on the Welcome/no-file screen), or run either command from the command palette (`OpenCode`):
 
 - **OpenCode** — launches the OpenCode TUI in the current project directory, or reattaches to the running session if it is already alive.
 - **OpenCode: Update** — stops the current session, updates the OpenCode CLI, and relaunches the TUI.
